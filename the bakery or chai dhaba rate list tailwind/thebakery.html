@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bakery & Chai Dhaba</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="bg-black sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <h1 class="text-xl font-semibold text-white">
+      ☕ Bakery & Chai Dhaba
+    </h1>
+    <ul class="flex gap-8 text-sm font-medium text-white">
+      <li><a href="#menu" class="hover:text-orange-400">Menu</a></li>
+      <li><a href="about.html" class="hover:text-orange-400">About Us</a></li>
+      <li><a href="#contact" class="hover:text-orange-400">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO IMAGE ================= -->
+<section class="relative">
+  <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950" 
+       alt="Cafe" 
+       class="w-full h-96 object-cover">
+  <div class="absolute inset-0 bg-black bg-opacity-40 flex flex-col items-center justify-center">
+    <h2 class="text-4xl md:text-5xl text-white font-bold mb-4">Welcome to Bakery & Chai Dhaba</h2>
+    <a href="#menu" class="bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition">
+      Order Now
+    </a>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section id="menu" class="max-w-5xl mx-auto px-6 py-14">
+  <h2 class="text-2xl font-semibold mb-8">
+    Our Menu
+  </h2>
+
+  <ul class="space-y-6">
+
+    <!-- Item 1 -->
+    <li class="bg-white rounded-xl shadow-sm p-5 flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950"
+             class="w-20 h-20 rounded-lg object-cover"
+             alt="Samosa">
+        <div>
+          <span class="block text-lg font-medium">Samosa</span>
+          <span class="text-sm text-gray-500">Fresh potato filling</span>
+          <span class="block text-red-600 font-semibold mt-1">Rs. 50</span>
+        </div>
+      </div>
+      <button class="border border-orange-700 text-orange-700 px-4 py-2 rounded-lg text-sm hover:bg-orange-700 hover:text-white transition">
+        Order
+      </button>
+    </li>
+
+    <!-- Item 2 -->
+    <li class="bg-white rounded-xl shadow-sm p-5 flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348"
+             class="w-20 h-20 rounded-lg object-cover"
+             alt="Chai">
+        <div>
+          <span class="block text-lg font-medium">Chai</span>
+          <span class="text-sm text-gray-500">Strong milk tea</span>
+          <span class="block text-red-600 font-semibold mt-1">Rs. 40</span>
+        </div>
+      </div>
+      <button class="border border-orange-700 text-orange-700 px-4 py-2 rounded-lg text-sm hover:bg-orange-700 hover:text-white transition">
+        Order
+      </button>
+    </li>
+
+    <!-- Item 3 -->
+    <li class="bg-white rounded-xl shadow-sm p-5 flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7"
+             class="w-20 h-20 rounded-lg object-cover"
+             alt="Jalebi">
+        <div>
+          <span class="block text-lg font-medium">Jalebi</span>
+          <span class="text-sm text-gray-500">Sugar syrup dessert</span>
+          <span class="block text-red-600 font-semibold mt-1">Rs. 120</span>
+        </div>
+      </div>
+      <button class="border border-orange-700 text-orange-700 px-4 py-2 rounded-lg text-sm hover:bg-orange-700 hover:text-white transition">
+        Order
+      </button>
+    </li>
+
+  </ul>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="max-w-5xl mx-auto px-6 py-14">
+  <h2 class="text-2xl font-semibold mb-6">Contact Us</h2>
+
+  <div class="grid md:grid-cols-2 gap-8">
+
+    <!-- Contact Info -->
+    <div class="space-y-4">
+      <p class="text-gray-600">📍 Address: 123 Bakery Street, Lahore, Pakistan</p>
+      <p class="text-gray-600">📞 Phone: +92 300 1234567</p>
+      <p class="text-gray-600">✉ Email: info@bakerychai.com</p>
+      <p class="text-gray-600">⏰ Hours: Mon-Sun 8:00 AM - 10:00 PM</p>
+    </div>
+
+    <!-- Contact Form -->
+    <form class="bg-white p-6 rounded-xl shadow-md space-y-4">
+      <input type="text" placeholder="Your Name" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+      <input type="email" placeholder="Your Email" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-orange-500 focus:border-orange-500">
+      <textarea placeholder="Your Message" rows="4" class="w-full border border-gray-300 p-3 rounded-lg focus:ring-orange-500 focus:border-orange-500"></textarea>
+      <button type="submit" class="bg-orange-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition w-full">
+        Send Message
+      </button>
+    </form>
+
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-white border-t text-center py-4 text-sm text-gray-500">
+  © 2026 Bakery & Chai Dhaba
+</footer>
+
+</body>
+</html>

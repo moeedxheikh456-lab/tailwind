@@ -1,0 +1,20 @@
+/* GLOBAL BOX MODEL FIX */
+
+*,
+*::before,
+*::after{
+box-sizing:border-box;
+}
+
+/* Heading Font */
+
+.heading-font{
+font-family: 'Merriweather', serif;
+}
+
+/* Newspaper Columns */
+
+.newspaper{
+column-count:3;
+column-gap:40px;
+}

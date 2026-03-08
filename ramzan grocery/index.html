@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ramadan Grocery List App with Quantity</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-6">
+
+  <!-- App Container -->
+  <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl p-8 flex flex-col space-y-6">
+    
+    <!-- Header -->
+    <div class="text-center">
+      <h1 class="text-4xl font-extrabold text-gray-800 mb-2">Ramadan Grocery List</h1>
+      <p class="text-gray-500">Add items and quantity for Iftar and Suhoor shopping</p>
+    </div>
+
+    <!-- Input Group -->
+    <div class="flex space-x-2">
+      <input type="text" id="itemInput" placeholder="Enter item..." 
+             class="flex-1 px-4 py-3 rounded-l-2xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400" />
+      <input type="number" id="quantityInput" placeholder="Qty" min="1"
+             class="w-24 px-4 py-3 border-t border-b border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-indigo-400" />
+      <button id="addBtn" 
+              class="px-6 py-3 bg-indigo-500 text-white font-semibold rounded-r-2xl hover:bg-indigo-600 transition-colors duration-300 shadow-lg">
+        Add Item
+      </button>
+    </div>
+
+    <!-- List Group -->
+    <ul id="groceryList" class="list-none flex flex-col space-y-2">
+      <!-- Items will be dynamically added here -->
+    </ul>
+  </div>
+
+  <script>
+    const itemInput = document.getElementById('itemInput');
+    const quantityInput = document.getElementById('quantityInput');
+    const addBtn = document.getElementById('addBtn');
+    const list = document.getElementById('groceryList');
+
+    function addItem() {
+      const itemName = itemInput.value.trim();
+      const quantity = quantityInput.value.trim();
+
+      if (itemName === '' || quantity === '' || quantity <= 0) return;
+
+      // Create <li> element
+      const li = document.createElement('li');
+      li.className = 'px-4 py-3 bg-white rounded-xl shadow-md flex justify-between items-center hover:bg-indigo-50 transition-colors duration-300';
+
+      // Item text with quantity
+      const textSpan = document.createElement('span');
+      textSpan.textContent = `${itemName} - Qty: ${quantity}`;
+      li.appendChild(textSpan);
+
+      // Remove button
+      const removeBtn = document.createElement('button');
+      removeBtn.textContent = '×';
+      removeBtn.className = 'text-red-500 font-bold text-xl hover:text-red-700 transition-colors duration-200';
+      removeBtn.addEventListener('click', () => li.remove());
+      li.appendChild(removeBtn);
+
+      // Append to list
+      list.appendChild(li);
+
+      // Clear inputs
+      itemInput.value = '';
+      quantityInput.value = '';
+      itemInput.focus();
+    }
+
+    addBtn.addEventListener('click', addItem);
+
+    // Enter key support
+    itemInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addItem();
+    });
+    quantityInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addItem();
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chai Dhaba Counter</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-yellow-100 via-yellow-200 to-yellow-300 min-h-screen flex items-center justify-center">
+
+<!-- Main Container -->
+<div class="max-w-2xl w-full bg-white rounded-3xl shadow-2xl p-10 flex flex-col items-center gap-10">
+
+  <!-- Header -->
+  <header class="flex flex-col items-center gap-3">
+    <h1 class="text-5xl font-extrabold text-gray-800 tracking-wide">Chai Counter</h1>
+    <p class="text-gray-600 font-medium text-center">
+      Keep track of all the tea sold at your Dhaba
+    </p>
+  </header>
+
+  <!-- Display Card -->
+  <section class="bg-gradient-to-r from-yellow-200 via-yellow-300 to-yellow-400 rounded-2xl shadow-lg w-full p-8 flex flex-col items-center gap-8">
+
+    <!-- Counter Number -->
+    <div class="flex items-center gap-4">
+      <img src="https://cdn-icons-png.flaticon.com/512/1400/1400600.png" alt="Chai Cup" class="w-16 h-16">
+      <h2 id="counter" class="text-7xl font-bold text-gray-800">0</h2>
+      <img src="https://cdn-icons-png.flaticon.com/512/1400/1400600.png" alt="Chai Cup" class="w-16 h-16">
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex flex-col md:flex-row gap-6 w-full justify-center">
+
+      <button id="addChai" class="bg-green-500 text-white px-8 py-4 rounded-xl font-semibold text-2xl
+      hover:bg-green-600 transition duration-300 shadow-md hover:shadow-xl flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        Add Chai
+      </button>
+
+      <button id="removeChai" class="bg-red-500 text-white px-8 py-4 rounded-xl font-semibold text-2xl
+      hover:bg-red-600 transition duration-300 shadow-md hover:shadow-xl flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+        </svg>
+        Remove Chai
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Info / Promo Section -->
+  <section class="bg-white rounded-xl shadow-inner p-6 text-center w-full">
+    <p class="text-gray-700 font-medium text-lg mb-3">
+      Promo: <span class="text-red-500 font-bold cursor-pointer relative group">CHAIFUN
+        <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-black text-white px-3 py-1 text-sm rounded opacity-0 group-hover:opacity-100 transition duration-300">
+          Get 1 free chai every 10!
+        </span>
+      </span>
+    </p>
+    <p class="text-gray-500 text-sm">
+      Note: Counter will never go below 0
+    </p>
+  </section>
+
+  <!-- Extra Visual Section -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full">
+    <div class="bg-yellow-100 p-4 rounded-lg shadow-md flex flex-col items-center gap-2">
+      <img src="https://cdn-icons-png.flaticon.com/512/1400/1400600.png" class="w-12 h-12">
+      <p class="text-gray-700 font-semibold">Masala Chai</p>
+    </div>
+    <div class="bg-yellow-100 p-4 rounded-lg shadow-md flex flex-col items-center gap-2">
+      <img src="https://cdn-icons-png.flaticon.com/512/1400/1400600.png" class="w-12 h-12">
+      <p class="text-gray-700 font-semibold">Adrak Chai</p>
+    </div>
+    <div class="bg-yellow-100 p-4 rounded-lg shadow-md flex flex-col items-center gap-2">
+      <img src="https://cdn-icons-png.flaticon.com/512/1400/1400600.png" class="w-12 h-12">
+      <p class="text-gray-700 font-semibold">Elaichi Chai</p>
+    </div>
+    <div class="bg-yellow-100 p-4 rounded-lg shadow-md flex flex-col items-center gap-2">
+      <img src="https://cdn-icons-png.flaticon.com/512/1400/1400600.png" class="w-12 h-12">
+      <p class="text-gray-700 font-semibold">Green Chai</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center mt-10 text-gray-500 text-sm">
+    &copy; 2026 Chai Dhaba | All rights reserved
+  </footer>
+
+</div>
+
+<!-- JS -->
+<script>
+// ✅ Use let for proper scoping
+let count = 0;
+
+// Get HTML elements
+const counter = document.getElementById('counter');
+const addBtn = document.getElementById('addChai');
+const removeBtn = document.getElementById('removeChai');
+
+// Add Chai Event
+addBtn.addEventListener('click', () => {
+    count++;
+    counter.textContent = count;
+
+    // Optional: change background slightly with count
+    document.body.className = `bg-gradient-to-br from-yellow-100 via-yellow-200 to-yellow-${Math.min(300, 100 + count)}`
+});
+
+// Remove Chai Event
+removeBtn.addEventListener('click', () => {
+    if(count > 0){   // Prevent negative numbers
+        count--;
+        counter.textContent = count;
+    }
+});
+</script>
+
+</body>
+</html>

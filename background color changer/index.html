@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Mood Lighting Widget</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      transition: background-color 1s ease; /* Smooth fade for background */
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center h-screen bg-gray-100">
+
+  <!-- Mood Lighting Card -->
+  <div class="bg-white rounded-2xl shadow-2xl p-10 flex flex-col items-center space-y-6">
+    <h1 class="text-3xl font-bold text-gray-800">Mood Lighting Widget</h1>
+    <p class="text-gray-600 text-center">Click the button to change the mood of the page!</p>
+    
+    <button id="moodBtn" 
+      class="px-8 py-3 bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-semibold rounded-full shadow-lg hover:from-indigo-500 hover:to-purple-500 hover:scale-105 transform transition-all duration-300">
+      Change Mood
+    </button>
+  </div>
+
+  <script>
+    const button = document.getElementById('moodBtn');
+
+    button.addEventListener('click', function() {
+      // Protected color array inside the click handler
+      const colors = ['#7fdbff', '#2ecc71', '#ff6b6b', '#f9ca24', '#a29bfe', '#fd79a8'];
+
+      // Track current color index using closure property
+      if (!this.colorIndex) this.colorIndex = 0;
+
+      // Apply background color to body
+      document.body.style.backgroundColor = colors[this.colorIndex];
+
+      // Move to next color, loop back at the end
+      this.colorIndex = (this.colorIndex + 1) % colors.length;
+    });
+  </script>
+
+</body>
+</html>
